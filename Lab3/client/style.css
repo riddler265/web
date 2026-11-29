@@ -171,6 +171,7 @@ button:active {
 }
 
 .coordinatePlane {
+    cursor: pointer;
     display: block;
     border-radius: 10px;
 }
