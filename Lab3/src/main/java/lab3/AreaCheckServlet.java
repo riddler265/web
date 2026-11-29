@@ -18,16 +18,14 @@ public class AreaCheckServlet extends HttpServlet {
     private static final Set<String> ALLOWED_X = Set.of("-2", "-1.5", "-1", "-0.5", "0", "0.5", "1", "1.5", "2");
     private static final Set<String> ALLOWED_R = Set.of("1", "2", "3", "4", "5");
 
-    // Y из текстового поля: -3 ... 5 (границы включены; для строгого неравенства замените >= и <=)
     private static final BigDecimal Y_MIN = new BigDecimal("-3");
     private static final BigDecimal Y_MAX = new BigDecimal("5");
-    // Для кликов по графику допускаем более широкий диапазон
+
     private static final BigDecimal G_MIN = new BigDecimal("-5");
     private static final BigDecimal G_MAX = new BigDecimal("5");
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // Прямой доступ запрещён: только через ControllerServlet (forward)
         if (req.getAttribute(RequestDispatcher.FORWARD_REQUEST_URI) == null) {
             resp.sendError(HttpServletResponse.SC_FORBIDDEN, "Прямой доступ запрещен. Используйте /controller");
             return;
@@ -36,15 +34,15 @@ public class AreaCheckServlet extends HttpServlet {
 
         BigDecimal x, y, r;
         try {
-            x = parse(req.getParameter("X"));
-            y = parse(req.getParameter("Y"));
-            r = parse(req.getParameter("R"));
+            x = parse(req.getParameter("x"));
+            y = parse(req.getParameter("y"));
+            r = parse(req.getParameter("r"));
         } catch (IllegalArgumentException e) {
             resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Некорректный формат чисел");
             return;
         }
 
-        boolean fromGraph = "graph".equals(req.getParameter("source"));
+        boolean fromGraph = "scope".equals(req.getParameter("action"));
 
         boolean rValid = inSet(r, ALLOWED_R);
         boolean xValid = fromGraph ? inRange(x, G_MIN, G_MAX) : inSet(x, ALLOWED_X);
