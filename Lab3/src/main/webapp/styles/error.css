@@ -1,0 +1,58 @@
+/* Подключается ПОСЛЕ index.css и переопределяет его общие правила для body. */
+
+body.page {
+    width: min(900px, 92vw);
+    margin: 40px auto;
+    font-family: "Kelly Slab", cursive;
+}
+
+.card {
+    padding: 20px;
+    background-color: rgb(212, 185, 77);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card h2 {
+    margin: 0 0 15px;
+    font-family: cursive;
+    font-weight: normal;
+    color: black;
+}
+
+.error-code {
+    margin: 0 0 10px;
+    font-family: cursive;
+    font-size: 80px;
+    line-height: 1;
+    color: rgb(102, 0, 0);
+}
+
+.error-message {
+    margin: 0 0 15px;
+    padding: 10px;
+    background-color: rgb(172, 149, 55);
+    border-radius: 10px;
+    font-size: 20px;
+    color: black;
+}
+
+.back-link {
+    display: inline-block;
+    padding: 10px 30px;
+    color: rgb(104, 253, 81);
+    background-color: rgb(147, 127, 48);
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.back-link:hover {
+    background-color: rgb(133, 115, 44);
+}
+
+.back-link:active {
+    background-color: rgb(102, 88, 33);
+}
