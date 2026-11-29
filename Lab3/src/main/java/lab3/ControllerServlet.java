@@ -12,15 +12,19 @@ import java.io.IOException;
 public class ControllerServlet extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
 
-        boolean hasPoint = notEmpty(req.getParameter("X"))
-                && notEmpty(req.getParameter("Y"))
-                && notEmpty(req.getParameter("R"));
+        String target;
 
-        String target = hasPoint ? "/check" : "/index.jsp";
+        if ("clear".equals(req.getParameter("action"))) target = "/clear";
+        else {
+            boolean hasPoint = notEmpty(req.getParameter("x"))
+                    && notEmpty(req.getParameter("y"))
+                    && notEmpty(req.getParameter("r"));
+
+            target = hasPoint ? "/check" : "/index.jsp";
+        }
         req.getRequestDispatcher(target).forward(req, resp);
     }
 
