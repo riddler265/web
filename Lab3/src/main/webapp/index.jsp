@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Лабораторная работа №3</title>
     <c:set var="base" value="${pageContext.request.contextPath}"/>
-    <link href="${base}/style.css" rel="stylesheet" type="text/css" />
+    <link href="${base}/styles/index.css" rel="stylesheet" type="text/css" />
     <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100..900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
