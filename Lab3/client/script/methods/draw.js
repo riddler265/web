@@ -2,9 +2,9 @@ const canvas = document.getElementById('coordinatePlane');
 const ctx = canvas.getContext('2d');
 
 const margin = 10;
-const division = 85;
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2;
+export const division = 85;
+export const centerX = canvas.width / 2;
+export const centerY = canvas.height / 2;
 
 export function drawPlane(parametrR) {
 
