@@ -1,13 +1,15 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:useBean id="resultsBean" class="lab3.ResultsBean" scope="session"/>
+<c:set var="base" value="${pageContext.request.contextPath}"/>
+<c:set var="rRows" value="${[['1', '2', '3'], ['4', '5']]}"/>
+<c:set var="xValues" value="${['-2', '-1.5', '-1', '-0.5', '0', '0.5', '1', '1.5', '2']}"/>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Лабораторная работа №3</title>
-    <c:set var="base" value="${pageContext.request.contextPath}"/>
     <link href="${base}/styles/index.css" rel="stylesheet" type="text/css" />
     <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@100..900&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,21 +39,23 @@
                 <td id="SectionParametrR" rowspan="2">
                     <form id="form" method="get" action="${base}/controller"></form>
                     <legend>Параметр R</legend>
-                    <c:forEach var="v" items="${['1','2','3','4','5']}" varStatus="st">
-                        <c:if test="${st.index % 3 == 0}"><div></c:if>
-                        <div class="button">
-                            <label for="${v}R">${v}</label>
-                            <input type="radio" name="R" id="${v}R" value="${v}" form="form"
-                                   ${param.R == v ? 'checked' : ''} required>
+                    <c:forEach var="row" items="${rRows}">
+                        <div>
+                            <c:forEach var="r" items="${row}">
+                                <div class="button">
+                                    <label for="${r}R">${r}</label>
+                                    <input type="radio" name="R" id="${r}R" value="${r}" form="form"
+                                           ${param.R == r ? 'checked' : ''} required>
+                                </div>
+                            </c:forEach>
                         </div>
-                        <c:if test="${st.index % 3 == 2 or st.last}"></div></c:if>
                     </c:forEach>
                 </td>
                 <td id="SectionParametrX">
                     <label for="SelectParametrX">Параметр X</label>
                     <select id="SelectParametrX" name="X" form="form" required>
-                        <c:forEach var="v" items="${['-2','-1.5','-1','-0.5','0','0.5','1','1.5','2']}">
-                            <option value="${v}" ${param.X == v ? 'selected' : ''}>${v}</option>
+                        <c:forEach var="x" items="${xValues}">
+                            <option value="${x}" ${param.X == x ? 'selected' : ''}>${x}</option>
                         </c:forEach>
                     </select>
                 </td>
